@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Matrix Kinoto Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+<style>
+body{
+ margin:0;
+ background:black;
+ font-family:'Poppins',sans-serif;
+ overflow:hidden;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ height:100vh;
+ color:white;
+}
+
+/* particles canvas */
+canvas{
+ position:fixed;
+ top:0;
+ left:0;
+ z-index:-1;
+}
+
+/* login box */
+.login-box{
+ width:350px;
+ padding:40px;
+ background:rgba(0, 0, 0, 0.6);
+ border:1px solid #00ffe1;
+ backdrop-filter:blur(15px);
+ border-radius:15px;
+ box-shadow:0 0 40px #00ffe1;
+ text-align:center;
+}
+
+.title{
+ font-family:'Orbitron';
+ font-size:28px;
+ margin-bottom:25px;
+ color:#00ffe1;
+ text-shadow:0 0 20px #00ffe1;
+}
+
+/* input */
+input{
+ width:100%;
+ padding:12px;
+ margin:10px 0;
+ background:rgb(0, 0, 0);
+ border:1px solid #00ffe1;
+ color:#00ffe1;
+ border-radius:6px;
+ outline:none;
+}
+
+/* login button */
+.login-btn{
+ width:100%;
+ padding:12px;
+ margin-top:15px;
+ background:transparent;
+ border:1px solid #00ffe1;
+ color:#00ffe1;
+ font-size:16px;
+ font-family:'Orbitron';
+ border-radius:24px;
+ cursor:pointer;
+ box-shadow:0 0 15px #ff0000 inset;
+ transition:.3s;
+}
+
+.login-btn:hover{
+ transform:scale(1.05);
+ box-shadow:0 0 25px #00ffe1,0 0 60px #ff0000;
+}
+
+/* google button */
+.google-btn{
+ width:100%;
+ font-family:'Orbitron';
+ padding:12px;
+ margin-top:15px;
+ background:#111;
+ border:1px solid rgb(0, 174, 243);
+ color:rgb(0, 255, 42);
+ border-radius:8px;
+ cursor:pointer;
+ transition:.3s;
+}
+
+.google-btn:hover{
+ background:rgb(255, 0, 0);
+ color:rgb(0, 255, 42);
+}
+
+/* register text */
+.reg{
+ margin-top:15px;
+ font-size:14px;
+ color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<!-- FOLLOW GLOW CIRCLE -->
+<div id="followCircle"></div>
+
+<style>
+#followCircle{
+position:fixed;
+top:0;
+left:0;
+width:26px;
+height:26px;
+border-radius:50%;
+pointer-events:none;
+z-index:9999;
+
+/* glow style */
+background:rgba(0,255,225,0.15);
+border:1px solid #00ffe1;
+box-shadow:
+0 0 15px #00ffe1,
+0 0 35px #00ffe1,
+0 0 60px #00ffe1;
+
+transform:translate(-50%,-50%);
+backdrop-filter:blur(2px);
+}
+</style>
+
+<script>
+const circle = document.getElementById("followCircle");
+
+let mouseX = 0, mouseY = 0;
+let posX = 0, posY = 0;
+
+// track real cursor
+document.addEventListener("mousemove",(e)=>{
+mouseX = e.clientX;
+mouseY = e.clientY;
+});
+
+// ultra smooth 144hz follow with slight latency
+function animate(){
+posX += (mouseX - posX) * 0.12;   // latency strength
+posY += (mouseY - posY) * 0.12;
+
+circle.style.left = posX + "px";
+circle.style.top = posY + "px";
+
+requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+<canvas id="bg"></canvas>
+
+<div class="login-box">
+<div class="title">MATRIX LOGIN</div>
+
+<input type="text" placeholder="Username">
+<input type="password" placeholder="Password">
+
+<button class="login-btn" onclick="enter()">LOGIN</button>
+
+<button class="google-btn"
+onclick="window.location.href='http://localhost:3000/auth/google'">
+Continue with Google
+</button>
+
+<a href="/auth/discord">
+  <button class="login-btn discord">Continue with Discord</button>
+</a>
+
+
+<div class="reg">New user? Register soon...</div>
+</div>
+
+<script>
+// particles background
+const canvas=document.getElementById("bg");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+let p=[];
+for(let i=0;i<120;i++){
+ p.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+ vx:(Math.random()-0.5)*1.2,vy:(Math.random()-0.5)*1.2});
+}
+
+function anim(){
+ ctx.fillStyle="rgba(0,0,0,0.3)";
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle="#00ffe1";
+ p.forEach(a=>{
+  a.x+=a.vx; a.y+=a.vy;
+  if(a.x<0||a.x>canvas.width)a.vx*=-1;
+  if(a.y<0||a.y>canvas.height)a.vy*=-1;
+  ctx.beginPath();
+  ctx.arc(a.x,a.y,2,0,6.28);
+  ctx.fill();
+ });
+ requestAnimationFrame(anim);
+}
+anim();
+
+// normal login demo
+function enter(){
+ alert("Login system coming soon 😈");
+}
+</script>
+
+</body>
+</html>
